@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus Flow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Focus Flow</h1>
+      <div class="streak" id="streak">
+        <span class="flame">🔥</span>
+        <span id="streakCount">0</span>
+        <span class="streak-label">day streak</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="timer-card">
+        <div class="mode-tabs">
+          <button class="mode-tab active" data-mode="focus" data-minutes="25">Focus</button>
+          <button class="mode-tab" data-mode="short" data-minutes="5">Short Break</button>
+          <button class="mode-tab" data-mode="long" data-minutes="15">Long Break</button>
+        </div>
+
+        <div class="ring-wrap">
+          <svg class="ring" width="280" height="280" viewBox="0 0 280 280">
+            <circle class="ring-bg" cx="140" cy="140" r="120"></circle>
+            <circle class="ring-progress" id="ringProgress" cx="140" cy="140" r="120"></circle>
+          </svg>
+          <div class="ring-center">
+            <div class="time" id="timeDisplay">25:00</div>
+            <div class="current-task" id="currentTaskLabel">No task selected</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="btn primary" id="startPauseBtn">Start</button>
+          <button class="btn" id="resetBtn">Reset</button>
+        </div>
+        <div class="session-count" id="sessionCount">0 sessions completed today</div>
+      </section>
+
+      <section class="task-card">
+        <h2>Tasks</h2>
+        <form id="taskForm" class="task-form">
+          <input type="text" id="taskInput" placeholder="What are you working on?" autocomplete="off">
+          <button type="submit" class="btn primary">Add</button>
+        </form>
+        <ul id="taskList" class="task-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <audio id="dingSound" preload="auto">
+    <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=" type="audio/wav">
+  </audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
